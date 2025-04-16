@@ -2,7 +2,7 @@ This week's challenges are about the FrozenLake Q-Learning algorithm, and how LL
 
 # Challenge 10, HW acceleration
 
-I started by asking chatGPT to identify bottlenecks. It identified three possible issues and some solutions.
+I started by asking chatGPT to identify bottlenecks. It identified three possible issues and some solutions;
 
 Updating both self.q and self.new_q after each episode, solved by copying only modified entries, or doing an in-place update.
 
