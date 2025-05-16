@@ -11,7 +11,7 @@ This challenge is to recreate the work of the Johns Hopkins paper, generating a 
 There were some minor syntax issues, but nothing major. The original paper mistakenly asked for verilog, expecting pre-2005 verilog standard syntax. With this in mind, some of the syntax issues they noticed were not true syntax issues, as SystemVerilog subsumed Verilog in the 2005 standard. Such syntax errors will not be corrected in my attempts. I did notice, however, that variable renaming is not as simple for ChatGPT as I expected. Due to screen size and time constraints, there were some variables/nets that were renamed and some that weren't on certain prompts, forcing me to start from scratch or manually intervene in the coding process. I chose to restart from scratch after the CodeFest time was up, instead prompting chatGPT to continue down the process to get a better idea of what prompts produced better results.
 
 ### Attempt 2:
-
+Will do this if time allows, more fun things to work on. Learnings on prompts will be used going forward. 
 
 ## Week 2, Challenges 6 and 7
 
@@ -21,3 +21,12 @@ In challenge 7, we began work on animating the training. After a few prompts tha
 
 The transcript for these challenges can be found at [this link](https://chatgpt.com/share/67f96652-a644-8005-8a84-0e78a46d160a).
 
+## Challenge #10 and #11
+
+This week, the challenges are centered around benchmarking to find bottlenecks and then designing solutions for the largest of those bottlenecks. I started by asking chatGPT to identify the bottlenecks based on the code. It identified multiple problems which can be found in the transcript (at the end of this section), and when asked to pick the worst one, it said the epsilon greedy action selector was the biggest bottleneck. All of it's selections made sense, however; identifying things such as the training loop needing multiple lookups, the Q-value updates, and no early termination check. One suggestion was odd though; it pointed out the reward plotting method, but in its own explanation, it said it wasn't a bottleneck. 
+
+I then asked it for a hardware implementation for the action selection, and described a memory for the Q-table, an comparator for the proposed action versus RNG, a max-q selector, and a random action generator (module 4, since there are only 4 directions to go). I asked it for systemVerilog for this hardware implementation, and based on my relatively-knowledgeable experience with SV, it looks sufficient. Due to interest in #11, I did not generate a testbench for this, and instead wanted to see how the GPU-optimized code would benchmark.
+
+Having chatGPT implement a GPU-optimal version of the code was actually only a single prompt, with some fine-tuning of what the benchmark output looked like. After running the code, I was surprised to find that the GPU benchmarking wasn't outputting at all, even though there were pop-up runtime graphs. I decided to get rid of the graphs and simply output it to the same text file that the rest of the benchmark results were going to.
+
+The benchmarking scripts, systemVerilog, and benchmarking results can be found [here](https://github.com/nfraly/ECE510/tree/main/Challenge10). The transcript for the vibe-coding session can be found [here](https://chatgpt.com/share/6826d46e-00c4-8005-9ff4-fb0c221101a4).
