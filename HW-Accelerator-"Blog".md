@@ -4,4 +4,7 @@ When beginning to select a project for ECE510, the prospects initially were a bi
 
 ## Simulated Annealing
 
-Place and route begins by placing the synthesized cells randomly in the FPGA fabric, and begins to iterate based on the total trace length and timing as it goes. This iteration is done through simulated annealing, where a certain starting "temperature" is decreased as iterations go on, until a target score is achieved or the temperature is too low. Initially, this very iterative process seemed like a great place to start for my project, as doing so many iterations on a CPU seemed wasteful. After digging into the Heilmeir questions, found [here](https://www.darpa.mil/about/heilmeier-catechism)
+Place and route begins by placing the synthesized cells randomly in the FPGA fabric, and begins to iterate based on the total trace length and timing as it goes. This iteration is done through simulated annealing, where a certain starting "temperature" is decreased as iterations go on, until a target score is achieved or the temperature is too low. Initially, this very iterative process seemed like a great place to start for my project, as doing so many iterations on a CPU seemed wasteful. After digging into the Heilmeir questions, found [here](https://www.darpa.mil/about/heilmeier-catechism), I realized that not only would an accelerator be a poor candidate for optimizing place and route, but also that the only way to add AI into this workload would be to create and train a neural network to create a better "random" starting point. Because of this, the idea was scrapped. This left me roughly 3 weeks behind the suggested pace of the class, with no algorithm to accelerate, let alone an idea of my accelerator's implementation.
+
+## Computer Vision
+
