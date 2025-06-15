@@ -8,3 +8,4 @@ Place and route begins by placing the synthesized cells randomly in the FPGA fab
 
 ## Computer Vision
 
+Inspired by some of the work a few of my peers had done, I began to look for computer vision algorithms to work on. Originally, there was an algorithm that was Intel's property I was interested in, but it was already heavily optimized to use CUDA and PyTorch, which felt like setting myself up for failure with the time I had lost pursuing the simulated annealing accelerator. Instead, I found RFDETR, an RF-based object detection algorithm ([here](https://github.com/roboflow/rf-detr) is their github). 
