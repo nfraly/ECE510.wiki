@@ -9,7 +9,7 @@ Place and route begins by placing the synthesized cells randomly in the FPGA fab
 ## Computer Vision Profiling ([Vibe-Coding session here](https://chatgpt.com/share/684f83ac-11b8-8005-a567-62cdf5877fbf))
 
 Inspired by some of the work a few of my peers had done, I began to look for computer vision algorithms to work on. Originally, there was an algorithm that was Intel's property I was interested in, but it was already heavily optimized to use CUDA and PyTorch, which felt like setting myself up for failure with the time I had lost pursuing the simulated annealing accelerator. Instead, I found RFDETR, an RF-based object detection algorithm ([here](https://github.com/roboflow/rf-detr) is their github). After some casual conversation with fellow students, I began work on profiling this IAW the week 4 codefest, challenge #9. While I was unsuccessful in creating any fancy graphs due to a lack of support for the AMD GPU I own, the results can be replicated by running my profiling script found [here](https://github.com/nfraly/ECE510/tree/main/RFAccel/profile). Running the bash script will create a python environment, install necessary dependencies, and run the callstack profiler generated during [this vibe-coding session with ChatGPT](https://chatgpt.com/share/684f83ac-11b8-8005-a567-62cdf5877fbf). The results showed that, as expected, the add matrix multiply (another term for MAC) was eating up most of the inference time, depending on the exact system used. Results are below:
-![image](https://github.com/user-attachments/assets/6f699c14-98f7-4d91-b74f-909ae60e0001)
+![image](https://github.com/user-attachments/assets/faed9ba7-2c89-4062-a3f5-cacbd578eb26)
 
 
 ## Selecting accelerator hardware ([Vibe-Coding session here](https://chatgpt.com/share/684f84b0-ac38-8005-a623-baedf512e355))
@@ -18,4 +18,5 @@ It was during this period that the class began discussing many different neural 
 
 ### Modeling the accelerator in C ([Vibe-Coding session here](https://chatgpt.com/share/684f84b0-ac38-8005-a623-baedf512e355))
 
-Later in that same vibe-coding session (a poor choice on my part, it should've been a new chat for cleaner documentation), I began working on a simulation of the BSNN in C. 
+Later in that same vibe-coding session (a poor choice on my part, it should've been a new chat for cleaner documentation), I began working on a simulation of the BSNN in C. While working, I saw that a fully-scaled version of the C model was very close in performance to the addmm calls from the profiler script; this, to me, was very promising. With excessive fault injections and excessive bandwidth caps across the simulated PCIe bus, my average time was within 6ms per call. This, at face-value, is an atrocious performance _loss_, but with aggressive fault injections and a far lower-than-actual bandwidth cap on both DRAM and the PCIe bus, being within an order of magnitude was promising enough for me to continue on. The results for the C model are below:
+![image](https://github.com/user-attachments/assets/5a65c386-dc56-4db5-b7b8-d00e29b614a8)
