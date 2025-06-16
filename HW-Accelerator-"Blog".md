@@ -19,4 +19,5 @@ It was during this period that the class began discussing many different neural 
 ### Modeling the accelerator in C ([Vibe-Coding session here](https://chatgpt.com/share/684f84b0-ac38-8005-a623-baedf512e355))
 
 Later in that same vibe-coding session (a poor choice on my part, it should've been a new chat for cleaner documentation), I began working on a simulation of the BSNN in C. While working, I saw that a fully-scaled version of the C model was very close in performance to the addmm calls from the profiler script; this, to me, was very promising. With excessive fault injections and excessive bandwidth caps across the simulated PCIe bus, my average time was within 6ms per call. This, at face-value, is an atrocious performance _loss_, but with aggressive fault injections and a far lower-than-actual bandwidth cap on both DRAM and the PCIe bus, being within an order of magnitude was promising enough for me to continue on. The results for the C model are below:
+
 ![image](https://github.com/user-attachments/assets/5a65c386-dc56-4db5-b7b8-d00e29b614a8)
