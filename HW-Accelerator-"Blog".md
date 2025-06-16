@@ -47,19 +47,19 @@ Future work on this project is to actually take a step back; verify that the SV 
 The github directory is setup for weekly challenges to be in individual folders, while all work directly related to the accelerator is in the folder "RFAccel". The RFAccel directory is split into 4 subdirectories, each appropriately named; one for profiling, modeling, the original hardware description, and synthesis attempts. The synthesis attempts have both an unscaled and scaled version, though neither are high quality work by my own standards. However, given the many external obstacles I faced (an undergrad student, prepping for graduation, finishing capstone, preparing for a military deployment, and desparately looking for a summer internship) throughout this class, I am proud of the work I put forward up to that point. Add in that I spent weeks learning about how FPGA synthesis and Place And Route work while pursuing a deadend, I believe my body of work, while not resulting in a successful product, is a strong foundation for future work. 
 
 # Heilmeir Questions (Moved to the end because I added other prefaces to the end that didn't flow well with the overall blog, so this gets stuck as an appendix as well)
-What are you trying to do? Articulate your objectives using absolutely no jargon.  
+##What are you trying to do? Articulate your objectives using absolutely no jargon.  
       I want to develop hardware that will be able to make object detection faster than existing software based system.
-How is it done today, and what are the limits of current practice?  
+##How is it done today, and what are the limits of current practice?  
       It is currently done mostly on servers or general use processors, which has large data transfer times (in server applications) or is forced to be sequential (general use processor applications). 
-What is new in your approach and why do you think it will be successful?  
+##What is new in your approach and why do you think it will be successful?  
       I plan on using the PCIe bus on a local system to transfer data to specialized hardware that is capable of handling parallelized data faster than a general processor. 
-Who cares? If you are successful, what difference will it make?  
+##Who cares? If you are successful, what difference will it make?  
       Object detection is used in many applications, such as photoshop, self-driving systems, and many more. By accelerating the inference process, I hope to make the process more convenient for end-users.
-What are the risks?  
+##What are the risks?  
       Risk #1 is always that it doesn’t work, or that the time to send the data to the accelerator eclipses the gain of acceleration. Risk #2 is that the accelerator becomes prohibitively expensive or large in order to overcome factors contributing to Risk #1. 
-How much will it cost?  
+##How much will it cost?  
       The subscription cost of chatGPT should be the only cost of designing the hardware. If I am able to pursue fabrication, more cost assessment will be necessary. 
-How long will it take?  
+##How long will it take?  
       It should take the rest of the term to have a design that proves the fidelity of the accelerator, with more time needed if fabrication is pursued. 
-What are the mid-term and final “exams” to check for success?  
+##What are the mid-term and final “exams” to check for success?  
       By the end of week 8, I’d like to prove that the hardware model is faster than the software benchmarking, and by the end of week 10 I’d like to prove that the time gain is larger than time lost from data transfer. 
