@@ -1,9 +1,9 @@
+# Disclaimer
+ChatGPT was used throughout the challenges and project for the coursework. An additional constraint, inspired by the first paper we read in the course, was to strictly vibe-code. No manual modifications were made unless prompted to do so by ChatGPT. While I strongly regret doing this from a "final product" standpoint, the learnings of the limitations of LLMs was invaluable for future work. They struggle to edit anything they didn't write, apparently due to parsing problems based on a few occasions where that was the reason offered for an edit not actually happening between iterations. Performance begins to degrade quickly during longer chat sessions, so the work should be parsed accordingly. However, this sometimes makes for a choppy flow, as the LLM must sometimes be reminded of what it did in a previous chat, else it will use a stale reference.
+
 # Selecting a project
 
 When beginning to select a project for ECE510, the prospects initially were a bit overwhelming. Selecting a single workload out of the myriad of options seemed difficult, so I started to think about accelerators for things I was actively working on. Initially settling on accelerating NextPNR for open-source synthesis, I began to dig into how the place process worked specifically. 
-
-# Disclaimer:
-ChatGPT was used throughout the challenges and project for the coursework. An additional constraint, inspired by the first paper we read in the course, was to strictly vibe-code. No manual modifications were made unless prompted to do so by ChatGPT. While I strongly regret doing this from a "final product" standpoint, the learnings of the limitations of LLMs was invaluable for future work. They struggle to edit anything they didn't write, apparently due to parsing problems based on a few occasions where that was the reason offered for an edit not actually happening between iterations. Performance begins to degrade quickly during longer chat sessions, so the work should be parsed accordingly. However, this sometimes makes for a choppy flow, as the LLM must sometimes be reminded of what it did in a previous chat, else it will use a stale reference.
 
 ## Simulated Annealing ([ChatGPT chat here](https://chatgpt.com/share/684f82b8-eb94-8005-9a7e-5546a3bf50a2))
 
